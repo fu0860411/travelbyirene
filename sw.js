@@ -1,0 +1,2 @@
+self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open('jp27b').then(c=>c.add('./')))});
+self.addEventListener('fetch',e=>{const r=e.request,u=new URL(r.url);if(r.method!='GET'||(u.origin!=location.origin&&!/^fonts\.(googleapis|gstatic)\.com$/.test(u.hostname)))return;e.respondWith(fetch(r).then(x=>{if(x.ok||x.type=='opaque'){const y=x.clone();caches.open('jp27b').then(c=>c.put(r,y))}return x}).catch(()=>caches.match(r,{ignoreSearch:u.origin==location.origin})))});
